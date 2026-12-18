@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.hero-aura {
+  background: radial-gradient(
+    60% 55% at 50% 45%,
+    rgba(245, 158, 11, 0.14) 0%,
+    rgba(69, 26, 3, 0.18) 45%,
+    rgba(11, 12, 14, 0) 100%
+  );
+}
