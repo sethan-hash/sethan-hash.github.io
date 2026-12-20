@@ -95,6 +95,28 @@ export const CERTIFICATIONS_AND_HACKATHONS = [
       'Applied Linux administration, SQL security log querying, and automated threat triage.',
     ],
   },
+  {
+    id: 'ibm-clean-coding',
+    tagLeft: 'SEP 22, 2026',
+    tagRight: 'IBM · CECLCOIN',
+    title: 'IBM — Clean Coding',
+    subtitle: 'IBM CAREER EDUCATION PROGRAM · SKILLS NETWORK',
+    bullets: [
+      'Completed IBM Career Education training on readable, modular software structure, clear naming conventions, and single-responsibility functions.',
+      'Applied systematic refactoring and maintainable code-quality practices to reduce technical debt across application codebases.',
+    ],
+  },
+  {
+    id: 'ibm-devops-agile-design-thinking',
+    tagLeft: 'SEP 23, 2026',
+    tagRight: 'IBM · CEDEAIIN',
+    title: 'IBM — DevOps, Agile & Design Thinking',
+    subtitle: 'IBM CAREER EDUCATION PROGRAM · SKILLS NETWORK',
+    bullets: [
+      'Trained in human-centered Design Thinking problem framing, user-focused ideation, and iterative delivery.',
+      'Covered Agile sprint planning workflows and modern CI/CD DevOps engineering lifecycles.',
+    ],
+  },
 ];
 
 export const EDUCATION_RECORDS = [

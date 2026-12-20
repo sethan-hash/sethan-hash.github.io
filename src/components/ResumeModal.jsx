@@ -50,7 +50,7 @@ export default function ResumeModal({ isOpen, onClose }) {
 
         <div className="py-gutter-lg space-y-gutter-md">
           <p className="font-body text-body-md text-on-surface-variant">
-            B.Tech AI &amp; DS at SRIT · 7.6 CGPA · AI Engineering, Machine Learning &amp; Cybersecurity Systems.
+            B.Tech AI &amp; DS at SRIT · 7.6 CGPA · Certified in Google Cybersecurity &amp; IBM Career Education (Clean Coding · DevOps, Agile &amp; Design Thinking).
           </p>
           <div className="p-gutter-md rounded-sm bg-surface-container-low border border-outline font-label text-label-sm uppercase text-primary tabular-nums">
             PDF: SETHAN_G_RESUME.PDF · /RESUME.PDF
