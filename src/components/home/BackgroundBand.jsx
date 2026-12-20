@@ -42,7 +42,7 @@ export default function BackgroundBand() {
                 : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
-            Certifications &amp; Hackathons
+            Certifications
           </button>
           <button
             role="tab"
@@ -63,14 +63,20 @@ export default function BackgroundBand() {
         </div>
       </div>
 
-      {/* Tab Panel 1: Certifications & Hackathons */}
+      {/* Tab Panel 1: Certifications */}
       <div
         role="tabpanel"
         id="panel-certifications"
         aria-labelledby="tab-certifications"
         tabIndex={0}
         hidden={activeTab !== 'certifications'}
-        className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg"
+        className={`grid grid-cols-1 ${
+          CERTIFICATIONS_AND_HACKATHONS.length >= 3
+            ? 'lg:grid-cols-3'
+            : CERTIFICATIONS_AND_HACKATHONS.length === 2
+              ? 'md:grid-cols-2'
+              : ''
+        } gap-gutter-lg`}
       >
         {CERTIFICATIONS_AND_HACKATHONS.map((entry) => (
           <div

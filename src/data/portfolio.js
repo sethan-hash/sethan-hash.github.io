@@ -95,17 +95,6 @@ export const CERTIFICATIONS_AND_HACKATHONS = [
       'Applied Linux administration, SQL security log querying, and automated threat triage.',
     ],
   },
-  {
-    id: 'ibm-bob-hackathon',
-    tagLeft: 'AI HACKATHON',
-    tagRight: 'LABLAB.AI',
-    title: 'IBM BOB 2.0 AI Hackathon',
-    subtitle: 'RAPID AI PROTOTYPING',
-    bullets: [
-      'Engineered rapid AI prototypes under timed LabLab.ai hackathon constraints.',
-      'Integrated end-to-end model workflows and functional interfaces for rapid evaluation.',
-    ],
-  },
 ];
 
 export const EDUCATION_RECORDS = [

@@ -187,7 +187,7 @@ export default function AboutPage() {
             CREDENTIALS &amp; COMPETITIVE PROFILES
           </span>
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
-            Certifications, Hackathons &amp; Coding Profiles
+            Certifications &amp; Coding Profiles
           </h2>
         </div>
 
@@ -195,13 +195,23 @@ export default function AboutPage() {
           <div className="p-gutter-sm rounded-lg bg-surface-container border border-outline-strong">
             <div className="rounded-md overflow-hidden border border-outline bg-surface-container-low">
               {/* Credentials Row */}
-              <div className="grid grid-cols-1 md:grid-cols-2 border-b border-outline">
+              <div
+                className={`grid grid-cols-1 ${
+                  CERTIFICATIONS_AND_HACKATHONS.length >= 3
+                    ? 'lg:grid-cols-3'
+                    : CERTIFICATIONS_AND_HACKATHONS.length === 2
+                      ? 'md:grid-cols-2'
+                      : ''
+                } border-b border-outline`}
+              >
                 {CERTIFICATIONS_AND_HACKATHONS.map((item, idx) => (
                   <div
                     key={item.id}
                     className={`p-gutter-lg ${
-                      idx === 0
-                        ? 'border-b md:border-b-0 md:border-r border-outline'
+                      idx < CERTIFICATIONS_AND_HACKATHONS.length - 1
+                        ? CERTIFICATIONS_AND_HACKATHONS.length >= 3
+                          ? 'border-b lg:border-b-0 lg:border-r border-outline'
+                          : 'border-b md:border-b-0 md:border-r border-outline'
                         : ''
                     }`}
                   >
