@@ -1,16 +1,18 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FEATURED_PROJECTS } from '../../data/portfolio';
-import {
-  MECHANICAL_EASE,
-  SCROLL_REVEAL,
-  TAP_SCALE,
-  TAP_TRANSITION,
-} from '../../utils/motion';
+import { CASE_STUDIES } from '../../data/projects';
+import VideoDemoPlayer from '../VideoDemoPlayer';
+import { MECHANICAL_EASE, SCROLL_REVEAL } from '../../utils/motion';
 
 function ProjectDemoCard({ project, index }) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const matchedStudy =
+    CASE_STUDIES.find((study) => study.repoUrl === project.repoUrl) ||
+    CASE_STUDIES[index];
+
+  const youtubeId = matchedStudy?.youtubeId ?? project.youtubeId ?? '';
+  const demoDuration =
+    matchedStudy?.demoDuration ?? project.demoDuration ?? project.demoTag;
 
   return (
     <motion.article
@@ -22,73 +24,13 @@ function ProjectDemoCard({ project, index }) {
     >
       <div className="rounded-md overflow-hidden border border-outline bg-surface-container-low flex flex-col flex-1 justify-between">
         <div>
-          {/* Interactive Demo Preview Frame */}
-          <div className="relative w-full aspect-video overflow-hidden border-b border-outline bg-surface">
-            {/* Nocturnal Pipeline Telemetry Backdrop */}
-            <div
-              className="absolute inset-0 p-gutter-md flex flex-col justify-center gap-gutter-sm hero-aura opacity-90 select-none"
-              aria-hidden="true"
-            >
-              {project.telemetryLines.map((line, lineIndex) => (
-                <div
-                  key={line}
-                  className={`px-gutter-sm py-gutter-xs rounded-sm border font-label text-label-sm uppercase transition-colors ${
-                    isPlaying && lineIndex === 1
-                      ? 'bg-surface-container border-primary text-primary'
-                      : 'bg-surface-container-low/80 border-outline text-on-surface-variant/70'
-                  }`}
-                >
-                  {line}
-                </div>
-              ))}
-            </div>
-
-            {/* Interactive Controls Overlay */}
-            <div className="absolute inset-0 bg-surface/40 flex flex-col justify-between p-gutter-md">
-              <div className="flex items-center justify-between gap-gutter-sm">
-                <span className="px-gutter-sm py-gutter-xs rounded-sm bg-surface/90 border border-outline-strong font-label text-label-sm uppercase text-on-surface tabular-nums">
-                  {project.demoTag}
-                </span>
-                <span className="px-gutter-sm py-gutter-xs rounded-sm bg-surface/90 border border-outline-strong font-label text-label-sm uppercase text-primary">
-                  {isPlaying ? 'PLAYING DEMO' : 'READY TO PLAY'}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-center">
-                <motion.button
-                  type="button"
-                  aria-label={`${isPlaying ? 'Pause' : 'Play'} ${project.title} demo preview`}
-                  aria-pressed={isPlaying}
-                  whileTap={TAP_SCALE}
-                  transition={TAP_TRANSITION}
-                  onClick={() => setIsPlaying((prev) => !prev)}
-                  className="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg uppercase hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  <span
-                    className="material-symbols-outlined text-title-lg"
-                    aria-hidden="true"
-                  >
-                    {isPlaying ? 'pause' : 'play_arrow'}
-                  </span>
-                  <span>{isPlaying ? 'Pause Demo' : 'Watch Demo'}</span>
-                </motion.button>
-              </div>
-
-              {/* Scrubber Bar */}
-              <div className="w-full flex items-center gap-gutter-sm">
-                <div className="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden border border-outline">
-                  <div
-                    className={`h-full bg-primary transition-all duration-300 ${
-                      isPlaying ? 'w-3/4' : project.initialProgressClass
-                    }`}
-                  />
-                </div>
-                <span className="font-label text-label-sm uppercase text-on-surface tabular-nums">
-                  HD
-                </span>
-              </div>
-            </div>
-          </div>
+          <VideoDemoPlayer
+            youtubeId={youtubeId}
+            title={project.title}
+            duration={demoDuration}
+            telemetryLines={project.telemetryLines}
+            className="border-b border-outline"
+          />
 
           {/* Project Copy & Stack */}
           <div className="p-gutter-lg">
@@ -156,7 +98,10 @@ function ProjectDemoCard({ project, index }) {
 
 export default function FeaturedProjectsBand() {
   return (
-    <section id="projects" className="border-b border-outline p-gutter-lg lg:p-gutter-xl">
+    <section
+      id="projects"
+      className="border-b border-outline p-gutter-lg lg:p-gutter-xl"
+    >
       <motion.div
         {...SCROLL_REVEAL}
         className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-outline"

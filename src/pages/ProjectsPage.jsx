@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CASE_STUDIES } from '../data/projects';
 import HudReticles from '../components/HudReticles';
+import VideoDemoPlayer from '../components/VideoDemoPlayer';
 import {
   MECHANICAL_EASE,
   SCROLL_REVEAL,
@@ -49,36 +50,46 @@ function CaseStudyCard({ project, index }) {
           </span>
         </div>
 
-        {/* Core Copy, Metrics & Actions */}
+        {/* Core Copy, Metrics & Video Demo Exhibit */}
         <div className="p-gutter-lg lg:p-gutter-xl">
-          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
-            {project.title}
-          </h2>
-          <p className="font-body text-body-lg text-on-surface-variant mt-gutter-sm max-w-prose text-pretty">
-            {project.description}
-          </p>
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+            <div className="xl:col-span-7">
+              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                {project.title}
+              </h2>
+              <p className="font-body text-body-lg text-on-surface-variant mt-gutter-sm max-w-prose text-pretty">
+                {project.description}
+              </p>
 
-          {/* 4-Cell Specular Metrics Strip */}
-          <div className="mt-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-outline rounded-sm bg-surface overflow-hidden">
-            {project.metrics.map((metric, idx) => (
-              <div
-                key={metric.label}
-                className={`p-gutter-md ${
-                  idx < project.metrics.length - 1
-                    ? 'border-b lg:border-b-0 lg:border-r border-outline'
-                    : ''
-                } ${idx % 2 === 0 ? 'sm:border-r' : ''} ${
-                  idx < 2 ? 'sm:border-b lg:border-b-0' : 'sm:border-b-0'
-                }`}
-              >
-                <span className="font-label text-label-sm uppercase text-on-surface-variant block">
-                  {metric.label}
-                </span>
-                <span className="font-title text-title-md text-primary block mt-gutter-xs tabular-nums">
-                  {metric.value}
-                </span>
+              {/* 4-Cell Specular Metrics Strip */}
+              <div className="mt-gutter-lg grid grid-cols-1 sm:grid-cols-2 border border-outline rounded-sm bg-surface overflow-hidden">
+                {project.metrics.map((metric, idx) => (
+                  <div
+                    key={metric.label}
+                    className={`p-gutter-md ${
+                      idx < 2 ? 'border-b border-outline' : ''
+                    } ${idx % 2 === 0 ? 'sm:border-r border-outline' : ''}`}
+                  >
+                    <span className="font-label text-label-sm uppercase text-on-surface-variant block">
+                      {metric.label}
+                    </span>
+                    <span className="font-title text-title-md text-primary block mt-gutter-xs tabular-nums">
+                      {metric.value}
+                    </span>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            <div className="xl:col-span-5">
+              <div className="rounded-md overflow-hidden border border-outline-strong bg-surface">
+                <VideoDemoPlayer
+                  youtubeId={project.youtubeId}
+                  title={project.title}
+                  duration={project.demoDuration}
+                />
+              </div>
+            </div>
           </div>
 
           {/* Tech Stack Badges + Interactive Toggle & Repo Link */}

@@ -56,6 +56,8 @@ export const CASE_STUDIES = [
     ],
     stack: ['Python', 'Regex (re)', 'email.parser', 'argparse CLI'],
     repoUrl: 'https://github.com/sethan-hash/phishing-email-detector',
+    youtubeId: '',
+    demoDuration: 'PENDING',
   },
   {
     id: 'hospital-appointment-system',
@@ -115,6 +117,8 @@ export const CASE_STUDIES = [
     ],
     stack: ['React', 'Node.js', 'Express', 'MySQL', 'JWT', 'Helmet'],
     repoUrl: 'https://github.com/sethan-hash/Hospital-Appointment-System',
+    youtubeId: 'Q7dbZklAn-Q',
+    demoDuration: 'LIVE DEMO',
   },
   /*
    * TEMPLATE — Uncomment and fill in to add Project #3 from https://github.com/sethan-hash in 30 seconds:
@@ -145,6 +149,8 @@ export const CASE_STUDIES = [
    *   ],
    *   stack: ['Python', 'JavaScript', 'SQL'],
    *   repoUrl: 'https://github.com/sethan-hash/your-repo-name',
+   *   youtubeId: '',
+   *   demoDuration: 'PENDING',
    * },
    */
 ];
