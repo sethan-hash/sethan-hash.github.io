@@ -1,4 +1,10 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import { PROFILE } from '../../data/portfolio';
+import {
+  TAP_SCALE,
+  TAP_TRANSITION,
+  TOAST_TRANSITION,
+} from '../../utils/motion';
 
 export default function ContactFooterBand({ isCopied, onCopyEmail }) {
   return (
@@ -20,10 +26,12 @@ export default function ContactFooterBand({ isCopied, onCopyEmail }) {
         </div>
 
         <div className="md:col-span-5 flex flex-wrap md:justify-end gap-gutter-md">
-          <button
+          <motion.button
             id="footer-copy-email-btn"
             type="button"
             onClick={onCopyEmail}
+            whileTap={TAP_SCALE}
+            transition={TAP_TRANSITION}
             className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span
@@ -33,7 +41,7 @@ export default function ContactFooterBand({ isCopied, onCopyEmail }) {
               {isCopied ? 'check' : 'content_copy'}
             </span>
             <span>{PROFILE.email}</span>
-          </button>
+          </motion.button>
 
           <a
             href={PROFILE.github}
@@ -55,19 +63,26 @@ export default function ContactFooterBand({ isCopied, onCopyEmail }) {
         </div>
       </div>
 
-      <div className="mt-gutter-xl pt-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md">
+      <div className="mt-gutter-xl pt-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md min-h-[36px]">
         <span className="font-label text-label-sm uppercase text-on-surface-variant">
           © 2026 SETHAN G
         </span>
-        <span
-          id="copy-toast"
-          role="status"
-          aria-live="polite"
-          hidden={!isCopied}
-          className="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase"
-        >
-          Email copied to clipboard
-        </span>
+        <AnimatePresence>
+          {isCopied && (
+            <motion.span
+              id="copy-toast"
+              role="status"
+              aria-live="polite"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={TOAST_TRANSITION}
+              className="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase inline-block"
+            >
+              Email copied to clipboard
+            </motion.span>
+          )}
+        </AnimatePresence>
       </div>
     </footer>
   );

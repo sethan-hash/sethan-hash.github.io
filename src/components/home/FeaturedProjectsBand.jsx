@@ -1,12 +1,25 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FEATURED_PROJECTS } from '../../data/portfolio';
+import {
+  MECHANICAL_EASE,
+  SCROLL_REVEAL,
+  TAP_SCALE,
+  TAP_TRANSITION,
+} from '../../utils/motion';
 
-function ProjectDemoCard({ project }) {
+function ProjectDemoCard({ project, index }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <article className="relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong flex flex-col h-full">
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.28, delay: index * 0.06, ease: MECHANICAL_EASE }}
+      className="relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong hover:border-primary/60 transition-colors duration-200 flex flex-col h-full"
+    >
       <div className="rounded-md overflow-hidden border border-outline bg-surface-container-low flex flex-col flex-1 justify-between">
         <div>
           {/* Interactive Demo Preview Frame */}
@@ -16,11 +29,11 @@ function ProjectDemoCard({ project }) {
               className="absolute inset-0 p-gutter-md flex flex-col justify-center gap-gutter-sm hero-aura opacity-90 select-none"
               aria-hidden="true"
             >
-              {project.telemetryLines.map((line, index) => (
+              {project.telemetryLines.map((line, lineIndex) => (
                 <div
                   key={line}
                   className={`px-gutter-sm py-gutter-xs rounded-sm border font-label text-label-sm uppercase transition-colors ${
-                    isPlaying && index === 1
+                    isPlaying && lineIndex === 1
                       ? 'bg-surface-container border-primary text-primary'
                       : 'bg-surface-container-low/80 border-outline text-on-surface-variant/70'
                   }`}
@@ -42,10 +55,12 @@ function ProjectDemoCard({ project }) {
               </div>
 
               <div className="flex items-center justify-center">
-                <button
+                <motion.button
                   type="button"
                   aria-label={`${isPlaying ? 'Pause' : 'Play'} ${project.title} demo preview`}
                   aria-pressed={isPlaying}
+                  whileTap={TAP_SCALE}
+                  transition={TAP_TRANSITION}
                   onClick={() => setIsPlaying((prev) => !prev)}
                   className="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg uppercase hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
@@ -56,7 +71,7 @@ function ProjectDemoCard({ project }) {
                     {isPlaying ? 'pause' : 'play_arrow'}
                   </span>
                   <span>{isPlaying ? 'Pause Demo' : 'Watch Demo'}</span>
-                </button>
+                </motion.button>
               </div>
 
               {/* Scrubber Bar */}
@@ -135,14 +150,17 @@ function ProjectDemoCard({ project }) {
           </a>
         </footer>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
 export default function FeaturedProjectsBand() {
   return (
     <section id="projects" className="border-b border-outline p-gutter-lg lg:p-gutter-xl">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-outline">
+      <motion.div
+        {...SCROLL_REVEAL}
+        className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-outline"
+      >
         <div>
           <span className="font-label text-label-md uppercase text-primary block mb-gutter-xs">
             [02] SELECTED SYSTEMS &amp; DEMOS
@@ -164,12 +182,12 @@ export default function FeaturedProjectsBand() {
             arrow_forward
           </span>
         </Link>
-      </div>
+      </motion.div>
 
       {/* 2-Column Equal-Height Project Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl pt-gutter-lg items-stretch">
-        {FEATURED_PROJECTS.map((project) => (
-          <ProjectDemoCard key={project.id} project={project} />
+        {FEATURED_PROJECTS.map((project, index) => (
+          <ProjectDemoCard key={project.id} project={project} index={index} />
         ))}
       </div>
     </section>

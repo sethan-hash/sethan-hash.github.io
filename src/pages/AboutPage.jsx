@@ -1,4 +1,6 @@
-import { useOutletContext } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { useResumeModal } from '../context/ResumeContext';
+import HudReticles from '../components/HudReticles';
 import {
   ABOUT_BIO,
   CERTIFICATIONS_AND_HACKATHONS,
@@ -6,9 +8,14 @@ import {
   EDUCATION_TIMELINE,
   SKILLS_MATRIX,
 } from '../data/portfolio';
+import {
+  SCROLL_REVEAL,
+  TAP_SCALE,
+  TAP_TRANSITION,
+} from '../utils/motion';
 
 export default function AboutPage() {
-  const { openResume } = useOutletContext();
+  const { openResume } = useResumeModal();
 
   return (
     <div className="flex-1 flex flex-col">
@@ -32,23 +39,8 @@ export default function AboutPage() {
 
       {/* Bio Card Band (Double-Bezel + 4 Amber HUD Corner Reticles) */}
       <section className="border-b border-outline p-gutter-lg lg:p-gutter-xl">
-        <div className="relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong">
-          <span
-            className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-primary pointer-events-none"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-primary pointer-events-none"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-primary pointer-events-none"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-primary pointer-events-none"
-            aria-hidden="true"
-          />
+        <div className="group relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong hover:border-primary/70 transition-all duration-200">
+          <HudReticles />
 
           <div className="rounded-md overflow-hidden border border-outline bg-surface-container-low">
             <div className="px-gutter-lg py-gutter-md bg-surface-container border-b border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
@@ -88,7 +80,10 @@ export default function AboutPage() {
       </section>
 
       {/* 3-Column Skills Matrix Band */}
-      <section className="border-b border-outline p-gutter-lg lg:p-gutter-xl">
+      <motion.section
+        {...SCROLL_REVEAL}
+        className="border-b border-outline p-gutter-lg lg:p-gutter-xl"
+      >
         <div className="pb-gutter-lg border-b border-outline">
           <span className="font-label text-label-md uppercase text-primary block mb-gutter-xs">
             TECHNICAL CAPABILITIES // SKILLS MATRIX
@@ -102,7 +97,7 @@ export default function AboutPage() {
           {SKILLS_MATRIX.map((group) => (
             <div
               key={group.title}
-              className="rounded-md bg-surface-container-low border border-outline-strong flex flex-col"
+              className="rounded-md bg-surface-container-low border border-outline-strong hover:border-primary/50 transition-colors duration-200 flex flex-col"
             >
               <div className="p-gutter-lg border-b border-outline">
                 <span className="font-label text-label-sm uppercase text-primary block">
@@ -126,10 +121,13 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
-      </section>
+      </motion.section>
 
       {/* Education Timeline Band */}
-      <section className="border-b border-outline p-gutter-lg lg:p-gutter-xl">
+      <motion.section
+        {...SCROLL_REVEAL}
+        className="border-b border-outline p-gutter-lg lg:p-gutter-xl"
+      >
         <div className="pb-gutter-lg border-b border-outline">
           <span className="font-label text-label-md uppercase text-primary block mb-gutter-xs">
             ACADEMIC LEDGER // TIMELINE
@@ -150,7 +148,7 @@ export default function AboutPage() {
                 }`}
                 aria-hidden="true"
               />
-              <div className="p-gutter-lg rounded-md bg-surface-container-low border border-outline-strong">
+              <div className="p-gutter-lg rounded-md bg-surface-container-low border border-outline-strong hover:border-primary/50 transition-colors duration-200">
                 <div className="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline">
                   <span className="font-label text-label-md uppercase text-primary tabular-nums">
                     {entry.period}
@@ -178,10 +176,13 @@ export default function AboutPage() {
             </li>
           ))}
         </ol>
-      </section>
+      </motion.section>
 
-      {/* Certifications, Hackathons & Coding Profiles Strip + View Resume Button */}
-      <section className="p-gutter-lg lg:p-gutter-xl bg-surface-container-low">
+      {/* Certifications & Coding Profiles Strip + View Resume Button */}
+      <motion.section
+        {...SCROLL_REVEAL}
+        className="p-gutter-lg lg:p-gutter-xl bg-surface-container-low"
+      >
         <div className="pb-gutter-lg border-b border-outline">
           <span className="font-label text-label-md uppercase text-primary block mb-gutter-xs">
             CREDENTIALS &amp; COMPETITIVE PROFILES
@@ -263,9 +264,11 @@ export default function AboutPage() {
                   ))}
                 </div>
 
-                <button
+                <motion.button
                   type="button"
                   onClick={openResume}
+                  whileTap={TAP_SCALE}
+                  transition={TAP_TRANSITION}
                   className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase hover:bg-primary-hover transition-colors self-start xl:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span
@@ -275,12 +278,12 @@ export default function AboutPage() {
                     description
                   </span>
                   <span>View Resume</span>
-                </button>
+                </motion.button>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

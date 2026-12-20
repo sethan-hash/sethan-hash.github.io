@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useOutletContext } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useResumeModal } from '../context/ResumeContext';
+import HudReticles from '../components/HudReticles';
 import { PROFILE } from '../data/portfolio';
+import {
+  TAP_SCALE,
+  TAP_TRANSITION,
+  TOAST_TRANSITION,
+} from '../utils/motion';
 
 // Live Formspree endpoint delivering submissions directly to sethan.bug@gmail.com.
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mzegaayr';
@@ -14,7 +21,7 @@ const INITIAL_FORM = {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ContactPage() {
-  const { openResume } = useOutletContext();
+  const { openResume } = useResumeModal();
 
   const [isCopied, setIsCopied] = useState(false);
   const copyTimerRef = useRef(null);
@@ -168,10 +175,10 @@ export default function ContactPage() {
           </div>
 
           <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-outline-strong bg-surface-container font-label text-label-sm uppercase text-on-surface self-start md:self-auto">
-            <span
-              className="w-2 h-2 rounded-full bg-success inline-block"
-              aria-hidden="true"
-            />
+            <span className="relative inline-flex w-2 h-2" aria-hidden="true">
+              <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-success" />
+              <span className="relative inline-flex rounded-full w-2 h-2 bg-success" />
+            </span>
             <span>RESPONSE WINDOW: &lt; 24H</span>
           </span>
         </div>
@@ -182,23 +189,8 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
           {/* Left Column: Direct Contact Instrument Card */}
           <div className="xl:col-span-5">
-            <div className="relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong">
-              <span
-                className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-primary pointer-events-none"
-                aria-hidden="true"
-              />
-              <span
-                className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-primary pointer-events-none"
-                aria-hidden="true"
-              />
-              <span
-                className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-primary pointer-events-none"
-                aria-hidden="true"
-              />
-              <span
-                className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-primary pointer-events-none"
-                aria-hidden="true"
-              />
+            <div className="group relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong hover:border-primary/70 transition-all duration-200">
+              <HudReticles />
 
               <div className="rounded-md overflow-hidden border border-outline bg-surface-container-low">
                 <div className="px-gutter-lg py-gutter-md bg-surface-container border-b border-outline flex items-center justify-between gap-gutter-sm">
@@ -211,7 +203,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="p-gutter-lg flex flex-col gap-gutter-md">
-                  {/* Email Tile with Copy Button + Toast */}
+                  {/* Email Tile with Copy Button + Animated Toast */}
                   <div className="p-gutter-md rounded-md bg-surface border border-outline-strong flex flex-col gap-gutter-sm">
                     <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                       <div className="min-w-0">
@@ -226,9 +218,11 @@ export default function ContactPage() {
                         </a>
                       </div>
 
-                      <button
+                      <motion.button
                         type="button"
                         onClick={handleCopyEmail}
+                        whileTap={TAP_SCALE}
+                        transition={TAP_TRANSITION}
                         className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-strong font-label text-label-md uppercase text-on-surface hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <span
@@ -238,18 +232,25 @@ export default function ContactPage() {
                           {isCopied ? 'check' : 'content_copy'}
                         </span>
                         <span>{isCopied ? 'Copied' : 'Copy'}</span>
-                      </button>
+                      </motion.button>
                     </div>
 
-                    <div
-                      id="contact-copy-toast"
-                      role="status"
-                      aria-live="polite"
-                      hidden={!isCopied}
-                      className="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase"
-                    >
-                      Copied {PROFILE.email} to clipboard
-                    </div>
+                    <AnimatePresence>
+                      {isCopied && (
+                        <motion.div
+                          id="contact-copy-toast"
+                          role="status"
+                          aria-live="polite"
+                          initial={{ opacity: 0, scale: 0.96 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.96 }}
+                          transition={TOAST_TRANSITION}
+                          className="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase"
+                        >
+                          Copied {PROFILE.email} to clipboard
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
                   {/* GitHub Tile */}
@@ -299,9 +300,11 @@ export default function ContactPage() {
                   </a>
 
                   {/* View / Download Resume Button */}
-                  <button
+                  <motion.button
                     type="button"
                     onClick={openResume}
+                    whileTap={TAP_SCALE}
+                    transition={TAP_TRANSITION}
                     className="w-full p-gutter-md rounded-md bg-primary text-on-primary flex items-center justify-between hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <div className="text-left">
@@ -318,7 +321,7 @@ export default function ContactPage() {
                     >
                       description
                     </span>
-                  </button>
+                  </motion.button>
                 </div>
               </div>
             </div>
@@ -326,23 +329,8 @@ export default function ContactPage() {
 
           {/* Right Column: Dark-Styled Contact Form Instrument Card */}
           <div className="xl:col-span-7">
-            <div className="relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong">
-              <span
-                className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-primary pointer-events-none"
-                aria-hidden="true"
-              />
-              <span
-                className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-primary pointer-events-none"
-                aria-hidden="true"
-              />
-              <span
-                className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-primary pointer-events-none"
-                aria-hidden="true"
-              />
-              <span
-                className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-primary pointer-events-none"
-                aria-hidden="true"
-              />
+            <div className="group relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong hover:border-primary/70 transition-all duration-200">
+              <HudReticles />
 
               <div className="rounded-md overflow-hidden border border-outline bg-surface">
                 <div className="px-gutter-lg py-gutter-md bg-surface-container border-b border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
@@ -356,9 +344,12 @@ export default function ContactPage() {
 
                 <div className="p-gutter-lg lg:p-gutter-xl">
                   {submittedName ? (
-                    <div
+                    <motion.div
                       role="status"
                       aria-live="polite"
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={TOAST_TRANSITION}
                       className="p-gutter-lg rounded-md bg-surface-container-low border border-outline-strong space-y-gutter-md"
                     >
                       <div className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-strong font-label text-label-sm uppercase text-on-surface">
@@ -392,7 +383,7 @@ export default function ContactPage() {
                           <span>Send Another Message</span>
                         </button>
                       </div>
-                    </div>
+                    </motion.div>
                   ) : (
                     <form
                       action={FORMSPREE_ENDPOINT}
@@ -503,9 +494,11 @@ export default function ContactPage() {
                           DELIVERS TO {PROFILE.email}
                         </span>
 
-                        <button
+                        <motion.button
                           type="submit"
                           disabled={isSubmitting}
+                          whileTap={TAP_SCALE}
+                          transition={TAP_TRANSITION}
                           className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase hover:bg-primary-hover transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                           <span
@@ -515,7 +508,7 @@ export default function ContactPage() {
                             send
                           </span>
                           <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
-                        </button>
+                        </motion.button>
                       </div>
                     </form>
                   )}

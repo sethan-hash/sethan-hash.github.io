@@ -18,11 +18,63 @@
   display: none !important;
 }
 
+@keyframes aura-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes status-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
 .hero-aura {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-aura::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
   background: radial-gradient(
     60% 55% at 50% 45%,
     rgba(245, 158, 11, 0.14) 0%,
     rgba(69, 26, 3, 0.18) 45%,
     rgba(11, 12, 14, 0) 100%
   );
+  animation: aura-breathe 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-aura > * {
+  position: relative;
+  z-index: 1;
+}
+
+.status-ping {
+  animation: status-ping 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aura::before,
+  .status-ping {
+    animation: none;
+  }
 }

@@ -1,5 +1,7 @@
+import { motion } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
 import { CHAPTER_ROUTES } from '../data/navigation';
+import { LAYOUT_TRANSITION } from '../utils/motion';
 
 export default function LeftSidebar() {
   return (
@@ -28,16 +30,26 @@ export default function LeftSidebar() {
               end={route.end}
               className={({ isActive }) =>
                 isActive
-                  ? 'flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-strong text-on-surface font-label text-label-md uppercase'
-                  : 'flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md uppercase transition-colors'
+                  ? 'relative flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-on-surface font-label text-label-md uppercase'
+                  : 'relative flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 font-label text-label-md uppercase transition-colors duration-200'
               }
             >
               {({ isActive }) => (
                 <>
-                  <span>{route.label}</span>
                   {isActive && (
-                    <span
-                      className="w-1.5 h-1.5 rounded-full bg-primary"
+                    <motion.span
+                      layoutId="sidebar-active-highlight"
+                      transition={LAYOUT_TRANSITION}
+                      className="absolute inset-0 rounded-sm bg-surface-container border border-outline-strong"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{route.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="sidebar-active-dot"
+                      transition={LAYOUT_TRANSITION}
+                      className="relative z-10 w-1.5 h-1.5 rounded-full bg-primary"
                       aria-hidden="true"
                     />
                   )}

@@ -1,29 +1,27 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { CASE_STUDIES } from '../data/projects';
+import HudReticles from '../components/HudReticles';
+import {
+  MECHANICAL_EASE,
+  SCROLL_REVEAL,
+  TAP_SCALE,
+  TAP_TRANSITION,
+} from '../utils/motion';
 
-function CaseStudyCard({ project }) {
+function CaseStudyCard({ project, index }) {
   const [isOpen, setIsOpen] = useState(false);
   const panelId = `${project.id}-overview-panel`;
 
   return (
-    <article className="relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong">
-      {/* 4 Amber Instrument HUD Corner Reticles */}
-      <span
-        className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-primary pointer-events-none"
-        aria-hidden="true"
-      />
-      <span
-        className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-primary pointer-events-none"
-        aria-hidden="true"
-      />
-      <span
-        className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-primary pointer-events-none"
-        aria-hidden="true"
-      />
-      <span
-        className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-primary pointer-events-none"
-        aria-hidden="true"
-      />
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.28, delay: index * 0.06, ease: MECHANICAL_EASE }}
+      className="group relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong hover:border-primary/70 transition-all duration-200"
+    >
+      <HudReticles />
 
       <div className="rounded-md overflow-hidden border border-outline bg-surface-container-low">
         {/* Card Eyebrow Bar */}
@@ -97,10 +95,12 @@ function CaseStudyCard({ project }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-gutter-md">
-              <button
+              <motion.button
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
+                whileTap={TAP_SCALE}
+                transition={TAP_TRANSITION}
                 onClick={() => setIsOpen((prev) => !prev)}
                 className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
@@ -117,7 +117,7 @@ function CaseStudyCard({ project }) {
                 >
                   {isOpen ? 'expand_less' : 'expand_more'}
                 </span>
-              </button>
+              </motion.button>
 
               <a
                 href={project.repoUrl}
@@ -138,48 +138,57 @@ function CaseStudyCard({ project }) {
         </div>
 
         {/* Collapsible Architecture / System Overview Schematic */}
-        <div
-          id={panelId}
-          hidden={!isOpen}
-          className="border-t border-outline bg-surface p-gutter-lg lg:p-gutter-xl"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline">
-            <span className="font-label text-label-md uppercase text-primary">
-              {project.panelHeader}
-            </span>
-            <span className="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">
-              {project.panelFlow}
-            </span>
-          </div>
-
-          <ol className="mt-gutter-lg grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-gutter-md">
-            {project.stages.map((stage) => (
-              <li
-                key={stage.step}
-                className="p-gutter-md rounded-md bg-surface-container-low border border-outline-strong flex flex-col justify-between gap-gutter-sm"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-gutter-xs pb-gutter-sm border-b border-outline">
-                    <span className="font-label text-label-sm uppercase text-primary tabular-nums">
-                      {stage.step}
-                    </span>
-                    <span className="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">
-                      [{stage.index}]
-                    </span>
-                  </div>
-                  <h3 className="font-title text-title-md text-on-surface mt-gutter-sm">
-                    {stage.title}
-                  </h3>
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              id={panelId}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.24, ease: MECHANICAL_EASE }}
+              className="overflow-hidden border-t border-outline bg-surface"
+            >
+              <div className="p-gutter-lg lg:p-gutter-xl">
+                <div className="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline">
+                  <span className="font-label text-label-md uppercase text-primary">
+                    {project.panelHeader}
+                  </span>
+                  <span className="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">
+                    {project.panelFlow}
+                  </span>
                 </div>
-                <p className="font-body text-body-sm text-on-surface-variant text-pretty">
-                  {stage.detail}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
+
+                <ol className="mt-gutter-lg grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-gutter-md">
+                  {project.stages.map((stage) => (
+                    <li
+                      key={stage.step}
+                      className="p-gutter-md rounded-md bg-surface-container-low border border-outline-strong flex flex-col justify-between gap-gutter-sm"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-gutter-xs pb-gutter-sm border-b border-outline">
+                          <span className="font-label text-label-sm uppercase text-primary tabular-nums">
+                            {stage.step}
+                          </span>
+                          <span className="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">
+                            [{stage.index}]
+                          </span>
+                        </div>
+                        <h3 className="font-title text-title-md text-on-surface mt-gutter-sm">
+                          {stage.title}
+                        </h3>
+                      </div>
+                      <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                        {stage.detail}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -215,12 +224,15 @@ export default function ProjectsPage() {
 
       {/* Two Full-Width Double-Bezel Case Study Cards + Slim In-Progress Card */}
       <section className="flex-1 p-gutter-lg lg:p-gutter-xl space-y-gutter-xl">
-        {CASE_STUDIES.map((project) => (
-          <CaseStudyCard key={project.id} project={project} />
+        {CASE_STUDIES.map((project, index) => (
+          <CaseStudyCard key={project.id} project={project} index={index} />
         ))}
 
         {/* Slim Dashed-Border Next Build Card */}
-        <div className="px-gutter-lg py-gutter-md rounded-md border border-dashed border-outline bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <motion.div
+          {...SCROLL_REVEAL}
+          className="px-gutter-lg py-gutter-md rounded-md border border-dashed border-outline bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"
+        >
           <div>
             <span className="font-label text-label-sm uppercase text-primary block tabular-nums">
               [03] IN PROGRESS // NEXT BUILD
@@ -244,7 +256,7 @@ export default function ProjectsPage() {
               arrow_outward
             </span>
           </a>
-        </div>
+        </motion.div>
       </section>
     </div>
   );

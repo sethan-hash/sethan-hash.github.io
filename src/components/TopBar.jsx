@@ -1,5 +1,7 @@
+import { motion } from 'framer-motion';
 import { Link, NavLink } from 'react-router-dom';
 import { CHAPTER_ROUTES, TOP_NAV_ROUTES } from '../data/navigation';
+import { TAP_SCALE, TAP_TRANSITION } from '../utils/motion';
 
 export default function TopBar({ onOpenResume }) {
   return (
@@ -9,10 +11,10 @@ export default function TopBar({ onOpenResume }) {
           Sethan G
         </Link>
         <span className="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-outline-strong bg-surface-container font-label text-label-sm uppercase text-on-surface">
-          <span
-            className="w-2 h-2 rounded-full bg-success inline-block"
-            aria-hidden="true"
-          />
+          <span className="relative inline-flex w-2 h-2" aria-hidden="true">
+            <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-success" />
+            <span className="relative inline-flex rounded-full w-2 h-2 bg-success" />
+          </span>
           <span>Open for AI &amp; Security Roles</span>
         </span>
       </div>
@@ -34,14 +36,16 @@ export default function TopBar({ onOpenResume }) {
           ))}
         </div>
 
-        <button
+        <motion.button
           id="open-resume-btn"
           type="button"
           onClick={onOpenResume}
+          whileTap={TAP_SCALE}
+          transition={TAP_TRANSITION}
           className="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           View Resume
-        </button>
+        </motion.button>
       </nav>
 
       {/* Mobile Chapter Bar */}

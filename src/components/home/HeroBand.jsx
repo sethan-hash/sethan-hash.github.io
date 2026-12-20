@@ -1,6 +1,14 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { PROFILE } from '../../data/portfolio';
+import HudReticles from '../HudReticles';
+import {
+  HERO_CONTAINER_VARIANTS,
+  HERO_ITEM_VARIANTS,
+  TAP_SCALE,
+  TAP_TRANSITION,
+} from '../../utils/motion';
 
 export default function HeroBand({ isCopied, onCopyEmail }) {
   const [avatarLoaded, setAvatarLoaded] = useState(false);
@@ -11,51 +19,72 @@ export default function HeroBand({ isCopied, onCopyEmail }) {
       id="intro"
       className="relative border-b border-outline px-gutter-lg lg:px-gutter-xl py-gutter-xl hero-aura"
     >
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-center">
+      <motion.div
+        variants={HERO_CONTAINER_VARIANTS}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-center"
+      >
         {/* Left Column: Display Statement + Dual Action Tiles */}
         <div className="xl:col-span-7 flex flex-col gap-gutter-lg">
-          <div className="inline-flex items-center gap-gutter-sm self-start px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-strong">
+          <motion.div
+            variants={HERO_ITEM_VARIANTS}
+            className="inline-flex items-center gap-gutter-sm self-start px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-strong"
+          >
             <span className="font-label text-label-sm uppercase text-primary">[01]</span>
             <span className="font-label text-label-sm uppercase text-on-surface-variant">
               {PROFILE.heroBadge}
             </span>
-          </div>
+          </motion.div>
 
-          <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+          <motion.h1
+            variants={HERO_ITEM_VARIANTS}
+            className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance"
+          >
             AI &amp; Data Science student building{' '}
             <span className="text-primary">practical Python tools</span> and reliable systems.
-          </h1>
+          </motion.h1>
 
-          <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          <motion.p
+            variants={HERO_ITEM_VARIANTS}
+            className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty"
+          >
             {PROFILE.heroSubtext}
-          </p>
+          </motion.p>
 
           {/* Dual High-Contrast Action Tiles */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
-            <Link
-              to="/projects"
-              className="group p-gutter-md rounded-md bg-primary text-on-primary flex items-center justify-between hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <div>
-                <span className="font-label text-label-sm uppercase block opacity-80">
-                  EXPLORE BUILDS
-                </span>
-                <span className="font-title text-title-md block mt-gutter-xs">
-                  Inspect Shipped Projects
-                </span>
-              </div>
-              <span
-                className="material-symbols-outlined text-headline-lg"
-                aria-hidden="true"
+          <motion.div
+            variants={HERO_ITEM_VARIANTS}
+            className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs"
+          >
+            <motion.div whileTap={TAP_SCALE} transition={TAP_TRANSITION}>
+              <Link
+                to="/projects"
+                className="group p-gutter-md rounded-md bg-primary text-on-primary flex items-center justify-between hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                arrow_forward
-              </span>
-            </Link>
+                <div>
+                  <span className="font-label text-label-sm uppercase block opacity-80">
+                    EXPLORE BUILDS
+                  </span>
+                  <span className="font-title text-title-md block mt-gutter-xs">
+                    Inspect Shipped Projects
+                  </span>
+                </div>
+                <span
+                  className="material-symbols-outlined text-headline-lg transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                >
+                  arrow_forward
+                </span>
+              </Link>
+            </motion.div>
 
-            <button
+            <motion.button
               id="hero-copy-email-btn"
               type="button"
               onClick={onCopyEmail}
+              whileTap={TAP_SCALE}
+              transition={TAP_TRANSITION}
               className="text-left p-gutter-md rounded-md bg-surface-container border border-outline-strong text-on-surface flex items-center justify-between hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <div>
@@ -76,30 +105,14 @@ export default function HeroBand({ isCopied, onCopyEmail }) {
               >
                 {isCopied ? 'check' : 'content_copy'}
               </span>
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
         </div>
 
         {/* Right Column: Double-Bezel Dark Chrome HUD Exhibit with 4 Amber Corner Reticles */}
-        <div className="xl:col-span-5">
-          <div className="relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong">
-            {/* Instrument HUD Corner Brackets */}
-            <span
-              className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-primary pointer-events-none"
-              aria-hidden="true"
-            />
-            <span
-              className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-primary pointer-events-none"
-              aria-hidden="true"
-            />
-            <span
-              className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-primary pointer-events-none"
-              aria-hidden="true"
-            />
-            <span
-              className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-primary pointer-events-none"
-              aria-hidden="true"
-            />
+        <motion.div variants={HERO_ITEM_VARIANTS} className="xl:col-span-5">
+          <div className="group relative p-gutter-sm rounded-lg bg-surface-container border border-outline-strong hover:border-primary/70 transition-all duration-200">
+            <HudReticles />
 
             <div className="rounded-md overflow-hidden border border-outline bg-surface-container-low">
               {/* Portrait Frame with Automatic Dark Monogram Fallback ("SG") */}
@@ -154,8 +167,8 @@ export default function HeroBand({ isCopied, onCopyEmail }) {
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }
