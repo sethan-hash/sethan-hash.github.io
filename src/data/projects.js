@@ -56,8 +56,8 @@ export const CASE_STUDIES = [
     ],
     stack: ['Python', 'Regex (re)', 'email.parser', 'argparse CLI'],
     repoUrl: 'https://github.com/sethan-hash/phishing-email-detector',
-    youtubeId: '',
-    demoDuration: 'PENDING',
+    youtubeId: '26NyCvGriY4',
+    demoDuration: 'LIVE DEMO',
   },
   {
     id: 'hospital-appointment-system',
